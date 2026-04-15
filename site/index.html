@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>NO_HYPERLINKS | A de facto terminal hyperlink convention</title>
+		<meta
+			name="description"
+			content="A simple convention for controlling OSC 8 terminal hyperlinks with NO_HYPERLINKS and FORCE_HYPERLINKS."
+		>
+		<link rel="stylesheet" href="styles.css">
+		<script src="script.ts" defer></script>
+	</head>
+	<body data-page="home">
+		<div class="page-shell">
+			<header class="site-header">
+				<a class="brand" href="/">no-hyperlinks</a>
+				<nav class="site-nav" aria-label="Main navigation">
+					<a href="/">Home</a>
+					<a href="/spec">Spec</a>
+					<a href="/adopt">Adoption</a>
+					<a href="/faq">FAQ</a>
+				</nav>
+			</header>
+
+			<main>
+				<section class="hero">
+					<p class="eyebrow">v1 Draft Convention</p>
+					<h1>Terminal hyperlinks should respect user intent.</h1>
+					<p class="hero-copy">
+						<code>NO_HYPERLINKS</code> disables OSC 8 hyperlinks globally.
+						<code>FORCE_HYPERLINKS</code> enables them when local heuristics
+						would otherwise hold back. Together they provide a small,
+						predictable control surface for CLI tools, shared output libraries,
+						terminal emulators, multiplexers, and pagers.
+					</p>
+					<div class="hero-actions">
+						<a class="button primary" href="/spec">Read the specification</a>
+						<a class="button secondary" href="/adopt">See adoption guidance</a>
+					</div>
+				</section>
+
+				<section class="grid two-up">
+					<article class="card">
+						<h2>The convention</h2>
+						<p>
+							If <code>NO_HYPERLINKS</code> is present and non-empty, emitters
+							do not write OSC 8 sequences. If <code>FORCE_HYPERLINKS</code> is
+							present and non-empty, emitters should write OSC 8 sequences
+							unless a stronger local override says otherwise.
+						</p>
+					</article>
+					<article class="card">
+						<h2>The point</h2>
+						<p>
+							Users already have global knobs for color. Hyperlinks deserve the
+							same clarity for accessibility, privacy, security review, and
+							plain old preference.
+						</p>
+					</article>
+				</section>
+
+				<section class="grid three-up">
+					<article class="card">
+						<h2>Simple precedence</h2>
+						<p>
+							Explicit CLI or config settings win first. Then <code
+							>NO_HYPERLINKS</code>. Then
+							<code>FORCE_HYPERLINKS</code>. After that, tools may fall back to
+							normal support detection.
+						</p>
+					</article>
+					<article class="card">
+						<h2>Emitter-centered</h2>
+						<p>
+							The normative behavior targets applications and libraries that
+							generate terminal output. Terminal-side software is encouraged to
+							preserve and document compatible behavior.
+						</p>
+					</article>
+					<article class="card">
+						<h2>Adoption-first</h2>
+						<p>
+							This is a de facto convention, not an ECMA, ISO, or IETF standard.
+							It becomes real through consistent implementation and public
+							documentation.
+						</p>
+					</article>
+				</section>
+
+				<section class="callout">
+					<div>
+						<p class="eyebrow">Normative summary</p>
+						<h2>Recommended decision flow</h2>
+					</div>
+					<ol class="decision-list">
+						<li>
+							Respect explicit command-line or application config overrides
+							first.
+						</li>
+						<li>
+							If <code>NO_HYPERLINKS</code> is set and non-empty, disable OSC 8
+							emission.
+						</li>
+						<li>
+							Else if <code>FORCE_HYPERLINKS</code> is set and non-empty, enable
+							OSC 8 emission.
+						</li>
+						<li>Else apply normal TTY and capability detection.</li>
+						<li>
+							When disabled, render user-relevant destinations as readable plain
+							text rather than hyperlink-only labels.
+						</li>
+					</ol>
+				</section>
+
+				<section class="grid two-up">
+					<article class="panel">
+						<p class="eyebrow">For tool authors</p>
+						<h2>Expose a local override too</h2>
+						<p>
+							The recommended interface is <code
+							>--hyperlinks=auto|always|never</code> or an equivalent config
+							setting. This gives users a per-tool escape hatch without
+							undermining the global convention.
+						</p>
+					</article>
+					<article class="panel">
+						<p class="eyebrow">For terminal-side software</p>
+						<h2>Stay predictable</h2>
+						<p>
+							Emulators, multiplexers, and pagers should either preserve OSC 8
+							sequences, ignore them safely, or document the conditions under
+							which they are stripped or transformed.
+						</p>
+					</article>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<p>A de facto convention for terminal hyperlink control.</p>
+				<p>
+					Start with the <a href="/spec">specification</a>, then follow the
+					<a href="/adopt">adoption guide</a>.
+				</p>
+			</footer>
+		</div>
+	</body>
+</html>

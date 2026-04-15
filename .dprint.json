@@ -1,0 +1,34 @@
+{
+	"useTabs": true,
+	"indentWidth": 2,
+	"newLineKind": "lf",
+	"typescript": { "quoteStyle": "preferSingle" },
+	"json": { "jsonTrailingCommaFiles": [".zed/*.json"] },
+	"markdown": { "textWrap": "maintain" },
+	"malva": {},
+	"markup": {
+		"useTabs": true,
+		"html.void.selfClosing": false,
+		"formatComments": true,
+		"scriptIndent": true,
+		"styleIndent": true,
+		"doctypeKeywordCase": "upper",
+		"strictSvelteAttr": false,
+		"svelteAttrShorthand": true,
+		"svelteDirectiveShorthand": true,
+		"ignoreCommentDirective": "dprint-ignore",
+		"ignoreFileCommentDirective": "dprint-ignore-file",
+		"associations": ["!**/*.svg"]
+	},
+	"yaml": { "printWidth": 160 },
+	"excludes": ["**/{*-,bun}lock(.*)?", "**/node_modules"],
+	"plugins": [
+		"https://plugins.dprint.dev/g-plane/malva-v0.15.2.wasm",
+		"https://plugins.dprint.dev/g-plane/markup_fmt-v0.27.0.wasm",
+		"https://plugins.dprint.dev/g-plane/pretty_yaml-v0.6.0.wasm",
+		"https://plugins.dprint.dev/json-0.21.3.wasm",
+		"https://plugins.dprint.dev/markdown-0.21.1.wasm",
+		"https://plugins.dprint.dev/typescript-0.95.15.wasm",
+		"https://plugins.dprint.dev/kjanat/svg-v0.2.6.wasm"
+	]
+}

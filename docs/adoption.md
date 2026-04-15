@@ -26,7 +26,7 @@ Recommended tool-facing behavior uses `auto`, `always`, and `never`.
 
 ## Pseudocode
 
-```text
+```js
 if local_mode == "never":
     return disabled
 if local_mode == "always":

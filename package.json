@@ -1,0 +1,20 @@
+{
+	"name": "no-hyperlinks",
+	"private": true,
+	"scripts": {
+		"bd": "bun build site/*.html --outdir=dist --minify",
+		"lint": "biome lint",
+		"check": "biome check",
+		"dev": "bun server.ts",
+		"fmt": "dprint fmt",
+		"start": "bun site/*.html"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "*",
+		"dprint": "*",
+		"@types/bun": "latest"
+	},
+	"peerDependencies": {
+		"typescript": "^6"
+	}
+}
