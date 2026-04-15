@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Specification | no-hyperlinks</title>
+    <meta
+      name="description"
+      content="Version 1 specification for NO_HYPERLINKS and FORCE_HYPERLINKS."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page="spec">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">no-hyperlinks</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="spec.html">Spec</a>
+          <a href="adopt.html">Adoption</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </header>
+
+      <main class="content-page">
+        <section class="page-intro">
+          <p class="eyebrow">Version 1</p>
+          <h1>Specification</h1>
+          <p>
+            This document defines a de facto convention for controlling OSC 8 hyperlink emission in
+            terminal-oriented software.
+          </p>
+        </section>
+
+        <section class="prose">
+          <h2>1. Terminology</h2>
+          <p>
+            The key words <strong>MUST</strong>, <strong>SHOULD</strong>, and <strong>MAY</strong>
+            in this document are to be interpreted as requirement language for this convention.
+            They are used in the ordinary RFC-style sense for clarity, but this document is not an
+            IETF standard.
+          </p>
+          <p>
+            An <strong>emitter</strong> is any application, library, or other component that writes
+            OSC 8 hyperlinks to a terminal stream. Terminal emulators, multiplexers, and pagers are
+            considered <strong>terminal-side software</strong>.
+          </p>
+
+          <h2>2. Environment Variables</h2>
+          <h3><code>NO_HYPERLINKS</code></h3>
+          <p>
+            If <code>NO_HYPERLINKS</code> is present in the environment and its value is not the
+            empty string, emitters <strong>MUST NOT</strong> emit OSC 8 hyperlink sequences unless
+            explicitly overridden by a higher-precedence local control.
+          </p>
+
+          <h3><code>FORCE_HYPERLINKS</code></h3>
+          <p>
+            If <code>FORCE_HYPERLINKS</code> is present in the environment and its value is not the
+            empty string, and <code>NO_HYPERLINKS</code> does not apply, emitters
+            <strong>SHOULD</strong> emit OSC 8 hyperlink sequences even when automatic detection
+            would otherwise disable them.
+          </p>
+
+          <h2>3. Precedence</h2>
+          <p>Implementations <strong>SHOULD</strong> apply controls in the following order:</p>
+          <ol>
+            <li>Explicit command-line flags or application config.</li>
+            <li><code>NO_HYPERLINKS</code>.</li>
+            <li><code>FORCE_HYPERLINKS</code>.</li>
+            <li>Automatic support and TTY detection.</li>
+          </ol>
+          <p>
+            If both environment variables are set to non-empty values,
+            <code>NO_HYPERLINKS</code> <strong>MUST</strong> take precedence.
+          </p>
+
+          <h2>4. Local Overrides</h2>
+          <p>
+            Emitters <strong>SHOULD</strong> expose a local control such as
+            <code>--hyperlinks=auto|always|never</code> or an equivalent config setting.
+          </p>
+          <p>
+            If an implementation offers local overrides, those controls <strong>MUST</strong> be
+            documented as higher precedence than the environment variables defined here. This keeps
+            behavior explicit and debuggable.
+          </p>
+
+          <h2>5. Fallback Rendering</h2>
+          <p>
+            When hyperlinks are disabled, emitters <strong>SHOULD</strong> render the destination
+            URL in plain text when the destination is relevant to the user. Hyperlink-only labels
+            that hide a meaningful destination should be avoided in disabled mode.
+          </p>
+
+          <h2>6. Terminal-Side Software</h2>
+          <p>
+            Terminal emulators, multiplexers, and pagers are not the primary normative target of
+            this convention, but they play a practical interoperability role.
+          </p>
+          <p>Terminal-side software <strong>SHOULD</strong> do one of the following predictably:</p>
+          <ul>
+            <li>Preserve OSC 8 sequences when configured to pass through styled output.</li>
+            <li>Ignore or strip OSC 8 sequences safely without corrupting visible text.</li>
+            <li>Document relevant behavior and any user-facing controls that affect hyperlinks.</li>
+          </ul>
+
+          <h2>7. Governance</h2>
+          <p>
+            This convention begins as <strong>v1</strong>. Feedback should be gathered through
+            public issue tracking and cross-project adoption discussion. Future revisions
+            <strong>SHOULD</strong> be additive where possible and <strong>MUST</strong> clearly
+            describe any breaking semantic changes.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Read next: <a href="adopt.html">Adoption guide</a></p>
+      </footer>
+    </div>
+  </body>
+</html>

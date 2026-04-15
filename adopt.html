@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adoption Guide | no-hyperlinks</title>
+    <meta
+      name="description"
+      content="Implementation guidance for CLI authors, library maintainers, and terminal-side software."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-page="adopt">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html">no-hyperlinks</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="spec.html">Spec</a>
+          <a href="adopt.html">Adoption</a>
+          <a href="faq.html">FAQ</a>
+        </nav>
+      </header>
+
+      <main class="content-page">
+        <section class="page-intro">
+          <p class="eyebrow">Implementation guide</p>
+          <h1>Adoption</h1>
+          <p>
+            The fastest path to adoption is consistent emitter behavior, clear local overrides, and
+            documentation that users can actually reason about.
+          </p>
+        </section>
+
+        <section class="prose">
+          <h2>For CLI tools</h2>
+          <ul>
+            <li>Check local flags or config before reading environment variables.</li>
+            <li>Honor <code>NO_HYPERLINKS</code> as a non-empty disable switch.</li>
+            <li>Honor <code>FORCE_HYPERLINKS</code> as a non-empty force-enable switch.</li>
+            <li>Fall back to normal support detection when neither variable applies.</li>
+            <li>When disabled, print a useful visible URL instead of a link-only label.</li>
+          </ul>
+
+          <h2>For shared libraries</h2>
+          <ul>
+            <li>Offer one small decision function so downstream tools inherit consistent behavior.</li>
+            <li>Keep the decision surface narrow: local mode, env vars, auto-detection result.</li>
+            <li>Document exact precedence so application authors do not invent their own variants.</li>
+          </ul>
+
+          <h2>Suggested interface</h2>
+          <p>
+            Recommended tool-facing behavior uses <code>auto</code>, <code>always</code>, and
+            <code>never</code>. This model maps cleanly onto the convention:
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Local mode</th>
+                <th>Behavior</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>never</code></td>
+                <td>Disable hyperlinks regardless of environment or detection.</td>
+              </tr>
+              <tr>
+                <td><code>always</code></td>
+                <td>Enable hyperlinks regardless of environment or detection.</td>
+              </tr>
+              <tr>
+                <td><code>auto</code></td>
+                <td>Apply environment precedence, then capability detection.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2>Pseudocode</h2>
+          <pre><code>if local_mode == "never":
+    return disabled
+if local_mode == "always":
+    return enabled
+if env.NO_HYPERLINKS is non-empty:
+    return disabled
+if env.FORCE_HYPERLINKS is non-empty:
+    return enabled
+return detect_hyperlink_support()</code></pre>
+
+          <h2>For terminal emulators, multiplexers, and pagers</h2>
+          <ul>
+            <li>Preserve OSC 8 pass-through behavior when your styled-output mode allows it.</li>
+            <li>Strip safely when hyperlinks are unsupported or disabled.</li>
+            <li>Document how hyperlink handling interacts with passthrough, alternate screens, and paged output.</li>
+            <li>Do not reinterpret the environment variables as terminal-side policy unless you explicitly advertise that behavior.</li>
+          </ul>
+
+          <h2>Compatibility notes</h2>
+          <p>
+            This convention does not replace existing hyperlink flags. It gives them a shared
+            global context. Projects with legacy booleans or config keys can map them into the
+            same decision order without renaming public APIs immediately.
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Need rationale? Visit the <a href="faq.html">FAQ</a>.</p>
+      </footer>
+    </div>
+  </body>
+</html>
