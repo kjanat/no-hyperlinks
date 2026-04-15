@@ -1,16 +1,12 @@
-const pageMap: Record<string, string> = {
-	home: '/',
-	spec: '/spec',
-	adopt: '/adopt',
-	faq: '/faq',
-};
+const page = document.body.dataset.page;
 
-const currentPage = document.body.dataset.page;
-const currentHref = currentPage ? pageMap[currentPage] : undefined;
-
-if (currentHref) {
+if (page) {
 	for (const link of document.querySelectorAll('.site-nav a')) {
-		if (link.getAttribute('href') === currentHref) {
+		const href = link.getAttribute('href') ?? '';
+		const active = (page === 'home' && (href === '/' || href === 'index.html'))
+			|| href === `/${page}`
+			|| href === `${page}.html`;
+		if (active) {
 			link.setAttribute('aria-current', 'page');
 		}
 	}
