@@ -1,5 +1,8 @@
 import { serve } from 'bun';
-import * as site from './site';
+import adopt from './site/adopt.html';
+import faq from './site/faq.html';
+import home from './site/index.html';
+import spec from './site/spec.html';
 
 const server = serve({
 	port: 3001,
@@ -9,10 +12,10 @@ const server = serve({
 		// the HTML for `<script>` and `<link>` tags, runs Bun's JavaScript
 		// & CSS bundler on them, transpiles any TypeScript, JSX, and TSX,
 		// downlevels CSS with Bun's CSS parser and serves the result.
-		'/': site.home,
-		'/adopt': site.adopt,
-		'/faq': site.faq,
-		'/spec': site.spec,
+		'/': home,
+		'/adopt': adopt,
+		'/faq': faq,
+		'/spec': spec,
 	},
 
 	// Enable development mode for:

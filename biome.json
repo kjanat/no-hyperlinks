@@ -20,13 +20,25 @@
 		},
 		"domains": {
 			"project": "recommended",
-			"types": "recommended"
+			"types": "recommended",
+			"tailwind": "recommended"
 		}
 	},
 	"javascript": {
 		"formatter": {
 			"quoteStyle": "single"
 		}
+	},
+	"css": {
+		"parser": { "tailwindDirectives": true },
+		"assist": { "enabled": true },
+		"linter": { "enabled": true }
+	},
+	"html": {
+		"experimentalFullSupportEnabled": true,
+		"parser": { "interpolation": true },
+		"linter": { "enabled": true },
+		"assist": { "enabled": true }
 	},
 	"assist": {
 		"enabled": true,
