@@ -8,11 +8,10 @@
 			name="description"
 			content="Questions and answers about OSC 8 hyperlinks and the no-hyperlinks convention."
 		>
+		<link rel="icon" href="favicon.svg" type="image/svg+xml">
 		<link rel="stylesheet" href="styles.css">
-		<link rel="stylesheet" href="tailwindcss">
-		<script src="script.ts" defer></script>
 	</head>
-	<body data-page="faq">
+	<body>
 		<div class="page-shell">
 			<header class="site-header">
 				<a class="brand" href="/">no-hyperlinks</a>
@@ -20,11 +19,11 @@
 					<a href="/">Home</a>
 					<a href="/spec">Spec</a>
 					<a href="/adopt">Adoption</a>
-					<a href="/faq">FAQ</a>
+					<a href="/faq" aria-current="page">FAQ</a>
 				</nav>
 			</header>
 
-			<main class="content-page">
+			<main class="content-page grid gap-8">
 				<section class="page-intro">
 					<p class="eyebrow">Background</p>
 					<h1>FAQ</h1>
@@ -33,7 +32,7 @@
 					</p>
 				</section>
 
-				<section class="faq-list">
+				<section class="grid gap-3">
 					<article class="faq-item">
 						<h2>What is OSC 8?</h2>
 						<p>

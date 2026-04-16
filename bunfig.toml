@@ -1,5 +1,3 @@
-[install]
-lockfile.save = false
-
-[serve.static]
-plugins = ["bun-plugin-tailwind"]
+serve.static.plugins = ["bun-plugin-tailwind"]
+install.lockfile.save = false
+run.shell = "bun"

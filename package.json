@@ -2,23 +2,26 @@
 	"name": "no-hyperlinks",
 	"private": true,
 	"scripts": {
-		"bd": "bun build site/*.html --outdir=dist --minify",
+		"bd": "bun build.ts",
 		"check": "biome check",
-		"dev": "bun \"./site/**/*.html\" --watch",
+		"dev": "PORT=\"${PORT:-4030}\" bun site/*.html",
 		"fmt": "dprint fmt",
 		"lint": "biome lint",
-		"start": "bun \"./site/**/*.html\"",
-		"typecheck": "tsc --noEmit"
+		"start": "PORT=\"${PORT:-3030}\" bun site/*.html",
+		"typecheck": "tsc --noEmit",
+		"deploy": "wrangler deploy",
+		"preview": "DEV=true wrangler dev"
 	},
 	"dependencies": {
-		"tailwindcss": "*",
-		"bun-plugin-tailwind": "*"
+		"tailwindcss": "^4",
+		"bun-plugin-tailwind": "latest"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "*",
 		"@types/bun": "*",
 		"dprint": "*",
-		"typescript": "^6"
+		"typescript": "*",
+		"wrangler": "*"
 	},
 	"packageManager": "bun@1.3.12"
 }
