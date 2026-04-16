@@ -16,4 +16,10 @@
 		"command": "npm run bd",
 		"cwd": ".",
 	},
+	"routes": [
+		{
+			"custom_domain": true,
+			"pattern": "no-hyperlinks.kjanat.com",
+		},
+	],
 }
