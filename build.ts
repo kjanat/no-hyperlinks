@@ -27,4 +27,6 @@ for (const output of result.outputs) {
 	}
 }
 
+await Bun.write('dist/llms.txt', Bun.file('site/llms.txt'));
+
 console.log(`Built ${result.outputs.length} files`);
