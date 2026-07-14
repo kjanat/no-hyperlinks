@@ -1,5 +1,7 @@
 # no-hyperlinks
 
+**<https://no-hyperlinks.org>**
+
 A de facto convention for controlling OSC 8 terminal hyperlinks, following the adoption model of [`NO_COLOR`](https://no-color.org).
 
 Two environment variables. One precedence rule.

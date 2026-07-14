@@ -1,11 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+	<title>
+		no-hyperlinks
+	</title>
 	<rect rx="6" width="32" height="32" fill="#141416" />
-	<path
-		d="M8 10l6 6-6 6"
-		fill="none"
-		stroke="#00c896"
-		stroke-width="2.5"
-		stroke-linecap="round"
-		stroke-linejoin="round" />
+	<path d="M8 10l6 6-6 6"
+	      fill="none"
+	      stroke="#00c896"
+	      stroke-width="2.5"
+	      stroke-linecap="round"
+	      stroke-linejoin="round" />
 	<rect x="18" y="20" rx="1" width="8" height="2.5" fill="#00c896" />
 </svg>

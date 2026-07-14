@@ -1,0 +1,22 @@
+#:schema node_modules/wrangler/config-schema.json
+
+name                = "no-hyperlinks"
+compatibility_date  = "2026-04-16"
+compatibility_flags = ["nodejs_compat"]
+preview_urls        = true
+workers_dev         = false
+
+[observability]
+enabled = true
+
+[assets]
+directory = "dist"
+
+[build]
+command   = "npm run bd"
+cwd       = "."
+watch_dir = "./site"
+
+[[routes]]
+pattern       = "no-hyperlinks.org"
+custom_domain = true
