@@ -1,8 +1,7 @@
-# no-hyperlinks
+# [**no-hyperlinks.org**](https://no-hyperlinks.org "https://no-hyperlinks.org")
 
-[**no-hyperlinks.org**][no-hyperlinks.org]
-
-A de facto convention for controlling OSC 8 terminal hyperlinks, following the adoption model of [`NO_COLOR`](https://no-color.org).
+A de facto convention for controlling OSC 8 terminal hyperlinks,
+following the adoption model of [`NO_COLOR`](https://no-color.org).
 
 Two environment variables. One precedence rule.
 
@@ -34,5 +33,3 @@ When disabled, emitters should render destinations as plain-text URLs instead of
 - [Specification](docs/spec.md) — normative v1 language
 - [Adoption guide](docs/adoption.md) — implementation guidance
 - [FAQ](docs/faq.md) — rationale and background
-
-[no-hyperlinks.org]: https://no-hyperlinks.org "https://no-hyperlinks.org"
