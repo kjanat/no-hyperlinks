@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.5.3/schema.json",
+	"$schema": "./node_modules/biome/configuration_schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -16,18 +16,22 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended"
+			"preset": "all",
+			"complexity": { "useLiteralKeys": "off" },
+			"correctness": { "noUnresolvedImports": "off", "noNodejsModules": "off" },
+			"suspicious": { "noConsole": "off" },
+			"style": { "noTernary": "off", "useBlockStatements": "off" }
 		},
 		"domains": {
 			"project": "recommended",
 			"types": "recommended",
-			"tailwind": "recommended"
+			"tailwind": "recommended",
+			"test": "recommended",
 		}
 	},
 	"javascript": {
-		"formatter": {
-			"quoteStyle": "single"
-		}
+		"formatter": { "quoteStyle": "single" },
+		"globals": ["Bun", "HTMLRewriter"]
 	},
 	"css": {
 		"parser": { "tailwindDirectives": true },
@@ -43,10 +47,10 @@
 	"assist": {
 		"enabled": true,
 		"actions": {
+			"preset": "recommended",
 			"source": {
-				"organizeImports": "off"
+				"organizeImports": "on"
 			},
-			"preset": "recommended"
 		}
 	}
 }

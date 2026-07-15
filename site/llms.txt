@@ -1,9 +1,0 @@
-# no-hyperlinks
-
-> A de facto convention for controlling OSC 8 terminal hyperlinks via two environment variables: `NO_HYPERLINKS` (disable globally) and `FORCE_HYPERLINKS` (enable over heuristics). If both are set, `NO_HYPERLINKS` wins. Follows the adoption model of NO_COLOR (https://no-color.org).
-
-## Docs
-
-- [Specification](https://no-hyperlinks.org/spec): Normative v1 rules — precedence order, variable semantics, expected emitter behavior when disabled.
-- [Adoption guide](https://no-hyperlinks.org/adopt): Implementation guidance for CLI authors, library maintainers, and terminal-side software.
-- [FAQ](https://no-hyperlinks.org/faq): Rationale and background behind the convention.

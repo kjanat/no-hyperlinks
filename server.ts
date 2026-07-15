@@ -1,27 +1,43 @@
-import { serve } from 'bun';
+import { parseArgs } from 'node:util';
+import fourOhFour from './site/404.html';
 import adopt from './site/adopt.html';
 import faq from './site/faq.html';
 import home from './site/index.html';
 import spec from './site/spec.html';
 
-const server = serve({
-	port: 3001,
+const HTML_EXTENSION_PATTERN = /\.html$/;
+const MOVED_PERMANENTLY = 301;
+const FOUND = 302;
+
+const { values } = parseArgs({
+	options: {
+		port: {
+			type: 'string',
+			short: 'p',
+			default: Bun.env['PORT'] ?? '3001',
+		},
+	},
+});
+const { port } = values;
+
+const server = Bun.serve({
+	port,
 	routes: {
-		// ** HTML imports **
-		// Bundle & route index.html to "/". This uses HTMLRewriter to scan
-		// the HTML for `<script>` and `<link>` tags, runs Bun's JavaScript
-		// & CSS bundler on them, transpiles any TypeScript, JSX, and TSX,
-		// downlevels CSS with Bun's CSS parser and serves the result.
 		'/': home,
+		'/spec': spec,
 		'/adopt': adopt,
 		'/faq': faq,
-		'/spec': spec,
+		'/*': (req) => {
+			const { pathname } = new URL(req.url);
+			if (!pathname.endsWith('.html')) {
+				return Response.redirect('/404', FOUND);
+			}
+			const clean = pathname === '/index.html' ? '/' : pathname.replace(HTML_EXTENSION_PATTERN, '');
+			return Response.redirect(clean, MOVED_PERMANENTLY);
+		},
+		'/404': fourOhFour,
 	},
-
-	// Enable development mode for:
-	// - Detailed error messages
-	// - Hot reloading (Bun v1.2.3+ required)
-	development: true,
+	development: { hmr: true, console: true },
 });
 
 console.log(`Listening on ${server.url}`);

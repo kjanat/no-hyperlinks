@@ -1,2 +1,5 @@
-serve.static.plugins = ["bun-plugin-tailwind"]
-run.shell            = "bun"
+plugins = ["bun-plugin-tailwind"]
+
+[run]
+shell  = "bun"
+silent = true

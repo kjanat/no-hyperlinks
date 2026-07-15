@@ -1,0 +1,225 @@
+.hero,
+.content-page {
+	padding: 3rem 2rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-top: 2px solid var(--accent);
+	border-radius: var(--radius);
+}
+
+.hero h1,
+.page-intro h1 {
+	font-size: clamp(2.5rem, 7vw, 4.5rem);
+	font-weight: 800;
+	line-height: 1;
+	letter-spacing: -0.03em;
+	max-width: 14ch;
+	margin: 0.5rem 0 0;
+}
+
+.eyebrow {
+	margin: 0;
+	font-family: var(--mono);
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: var(--warm);
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+}
+
+.hero-copy,
+.page-intro p {
+	margin-top: 1.25rem;
+	font-size: 1.05rem;
+	line-height: 1.7;
+	color: var(--text-muted);
+	max-width: 60ch;
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	font-family: var(--mono);
+	font-size: 0.85rem;
+	font-weight: 600;
+	padding: 0.7rem 1.25rem;
+	border-radius: 8px;
+	text-decoration: none;
+	border: 1px solid transparent;
+	transition: background 150ms, border-color 150ms, transform 100ms;
+}
+
+.button:active {
+	transform: scale(0.98);
+}
+
+.button.primary {
+	color: var(--bg);
+	background: var(--accent);
+}
+
+.button.primary:hover {
+	background: var(--accent-hover);
+}
+
+.button.secondary {
+	color: var(--text);
+	background: transparent;
+	border-color: var(--border-hover);
+}
+
+.button.secondary:hover {
+	background: var(--surface);
+	border-color: rgba(255, 255, 255, 0.24);
+}
+
+.card,
+.panel,
+.faq-item {
+	padding: 1.5rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	transition: border-color 200ms;
+}
+
+.card:hover,
+.panel:hover,
+.faq-item:hover {
+	border-color: var(--border-hover);
+}
+
+.callout {
+	padding: 1.5rem;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-left: 3px solid var(--accent);
+	border-radius: var(--radius);
+}
+
+.card h2,
+.panel h2,
+.callout h2,
+.faq-item h2 {
+	font-size: 1.15rem;
+	font-weight: 700;
+	margin: 0 0 0.5rem;
+}
+
+.card p,
+.panel p,
+.callout p,
+.faq-item p,
+li,
+td {
+	font-size: 0.95rem;
+	line-height: 1.75;
+	color: var(--text-muted);
+}
+
+.page-intro {
+	padding-bottom: 1.5rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.page-intro h1 {
+	max-width: none;
+}
+
+.prose h2 {
+	font-size: 1.3rem;
+	font-weight: 700;
+	margin: 2.5rem 0 0.75rem;
+}
+
+.prose h2:first-child {
+	margin-top: 0;
+}
+
+.prose h3 {
+	font-family: var(--mono);
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--accent);
+	margin: 1.5rem 0 0.5rem;
+}
+
+.prose p {
+	font-size: 0.95rem;
+	line-height: 1.8;
+	color: var(--text-muted);
+	margin: 0.75rem 0;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.25rem;
+	margin: 0.75rem 0;
+}
+
+.prose a {
+	color: var(--accent);
+	text-decoration: none;
+	border-bottom: 1px solid transparent;
+	transition: border-color 150ms;
+}
+
+.prose a:hover {
+	border-color: var(--accent);
+}
+
+code {
+	font-family: var(--mono);
+	font-size: 0.85em;
+	padding: 0.15rem 0.4rem;
+	border-radius: 4px;
+	background: var(--accent-dim);
+	color: var(--accent);
+}
+
+pre {
+	overflow-x: auto;
+	padding: 1.25rem;
+	margin: 1rem 0;
+	border-radius: var(--radius);
+	background: oklch(16% 0.0042 285.92);
+	border: 1px solid var(--border);
+}
+
+pre code {
+	background: transparent;
+	color: var(--text-muted);
+	padding: 0;
+	font-size: 0.9rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin: 1rem 0;
+}
+
+th,
+td {
+	padding: 0.75rem;
+	text-align: left;
+	border-bottom: 1px solid var(--border);
+	vertical-align: top;
+}
+
+th {
+	font-family: var(--mono);
+	font-size: 0.8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--text-muted);
+}
+
+tbody tr {
+	transition: background 150ms;
+}
+
+tbody tr:hover {
+	background: rgba(255, 255, 255, 0.02);
+}

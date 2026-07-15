@@ -1,21 +1,23 @@
 #:schema node_modules/wrangler/config-schema.json
 
 name                = "no-hyperlinks"
-compatibility_date  = "2026-04-16"
+compatibility_date  = "2026-07-15"
 compatibility_flags = ["nodejs_compat"]
 preview_urls        = true
-workers_dev         = false
+workers_dev         = true
 
 [observability]
 enabled = true
 
 [assets]
-directory = "dist"
+directory          = "dist"
+html_handling      = "drop-trailing-slash"
+not_found_handling = "404-page"
 
 [build]
-command   = "npm run bd"
+command   = "bun --production build.ts"
 cwd       = "."
-watch_dir = "./site"
+watch_dir = ["./site", "./docs", "./README.md", "./build.ts", "./package.json"]
 
 [[routes]]
 pattern       = "no-hyperlinks.org"
