@@ -40,6 +40,7 @@ const MARKDOWN_PAGES = {
 } as const;
 
 const isDev = Bun.env['DEV'] !== undefined;
+const isPreviewDeployment = Bun.env['WORKERS_CI_BRANCH'] !== 'master';
 if (!isDev) await Bun.$`rm -rf dist/`;
 
 const glob = new Bun.Glob('site/*.html');
@@ -49,7 +50,7 @@ const result = await Bun.build({
 	entrypoints,
 	minify: true,
 	plugins: [tailwind],
-	publicPath: isDev ? undefined : SITE_URL,
+	publicPath: (isDev || isPreviewDeployment) ? undefined : SITE_URL,
 	target: 'browser',
 });
 
