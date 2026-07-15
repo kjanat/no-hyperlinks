@@ -11,7 +11,7 @@
 		{ "external": { "command": "dprint", "arguments": ["fmt", "--stdin", "{buffer_path}"] } }
 	],
 	"languages": {
-		"TypeScript": { "language_servers": ["typescript", "biome", "!eslint"] },
-		"HTML": { "language_servers": ["biome", "typescript", "..."] }
+		"TypeScript": { "language_servers": ["typescript", "biome", "!eslint", "!vtsls"] },
+		"HTML": { "language_servers": ["biome", "typescript", "!vtsls", "..."] }
 	},
 }

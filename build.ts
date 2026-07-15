@@ -11,26 +11,6 @@ const DESCRIPTION_PATTERN = /<meta\s+name="description"\s+content="([^"]*)"/s;
 const CANONICAL_PATTERN = /<link rel="canonical" href="([^"]*)"/;
 const MAIN_PATTERN = /<main[^>]*>([\s\S]*)<\/main>/;
 const LEADING_BANNER_COMMENT_PATTERN = /^\/\*![\s\S]*?\*\/\s*/;
-const LLMS_HEADERS = `\
-/llms*.txt
-  Content-Type: text/markdown; charset=utf-8
-
-/raw/*
-  Content-Type: text/markdown; charset=utf-8
-  Vary: Accept
-
-/
-  Vary: Accept
-
-/adopt
-  Vary: Accept
-
-/faq
-  Vary: Accept
-
-/spec
-  Vary: Accept
-`;
 
 const MARKDOWN_PAGES = {
 	'README.md': 'index.md',
@@ -66,8 +46,9 @@ await Promise.all(written.map((output) => writeOutput(output, dropped)));
 
 await Promise.all([
 	writeLlmsFiles(entrypoints.filter((path) => !path.endsWith('/404.html'))),
+	writeSitemap(entrypoints.filter((path) => !path.endsWith('/404.html'))),
 	writeMarkdownPages(),
-	Bun.write('dist/_headers', LLMS_HEADERS),
+	copyPublicFiles(),
 ]);
 
 console.log(`Built ${written.length} files`);
@@ -79,10 +60,31 @@ interface Page {
 	body: string;
 }
 
+async function copyPublicFiles(): Promise<void> {
+	const publicGlob = new Bun.Glob('site/public/**/*');
+	const paths = Array.from(publicGlob.scanSync('.'));
+	await Promise.all(
+		paths.map((path) => Bun.write(`dist/${path.slice('site/public/'.length)}`, Bun.file(path))),
+	);
+}
+
 async function writeMarkdownPages(): Promise<void> {
 	await Promise.all(
 		Object.entries(MARKDOWN_PAGES).map(([source, output]) => Bun.write(`dist/raw/${output}`, Bun.file(source))),
 	);
+}
+
+async function writeSitemap(paths: string[]): Promise<void> {
+	const pages = await Promise.all(paths.map(readPage));
+	const urls = pages.map((page) => page.canonical);
+	const sitemap = `\
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...urls.flatMap((url) => [`\t<url><loc>${escapeXml(url)}</loc></url>`])].join('\n')}
+</urlset>
+`;
+
+	await Bun.write('dist/sitemap.xml', sitemap);
 }
 
 async function writeOutput(o: Bun.BuildArtifact, d: Set<string>): Promise<void> {
@@ -255,6 +257,15 @@ function decodeEntities(s: string): string {
 
 function resolveUrl(href: string): string {
 	return href.startsWith('http') ? href : new URL(toCleanPath(href), SITE_URL).toString();
+}
+
+function escapeXml(s: string): string {
+	return s
+		.replaceAll('&', '&amp;')
+		.replaceAll('<', '&lt;')
+		.replaceAll('>', '&gt;')
+		.replaceAll('"', '&quot;')
+		.replaceAll("'", '&apos;');
 }
 
 function fmtWithDprint(s: string, parser = 'md'): string {

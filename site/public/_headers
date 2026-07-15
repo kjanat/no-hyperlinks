@@ -1,0 +1,25 @@
+/llms*.txt
+  Content-Type: text/markdown; charset=utf-8
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+
+/raw/*
+  Content-Type: text/markdown; charset=utf-8
+  Vary: Accept
+
+/
+  Link: </llms.txt>; rel="describedby"; type="text/markdown", </raw/spec.md>; rel="service-doc"; type="text/markdown"
+  Vary: Accept
+
+/adopt
+  Vary: Accept
+
+/faq
+  Vary: Accept
+
+/spec
+  Vary: Accept
