@@ -52,3 +52,13 @@ Terminal-side software **SHOULD** do one of the following predictably:
 ## 7. Governance
 
 This convention begins as **v1**. Feedback should be gathered through public issue tracking and cross-project adoption discussion. Future revisions **SHOULD** be additive where possible and **MUST** clearly describe any breaking semantic changes.
+
+## 8. Reference Implementation
+
+This section is non-normative. [`ansispeck`](https://github.com/kjanat/ansispeck) implements this convention and is available [on npm](https://npm.im/ansispeck) and [JSR](https://jsr.io/@kjanat/ansispeck):
+
+```sh
+npm install ansispeck
+# or
+deno add jsr:@kjanat/ansispeck
+```

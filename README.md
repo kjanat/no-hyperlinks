@@ -33,3 +33,18 @@ When disabled, emitters should render destinations as plain-text URLs instead of
 - [Specification](docs/spec.md) — normative v1 language
 - [Adoption guide](docs/adoption.md) — implementation guidance
 - [FAQ](docs/faq.md) — rationale and background
+- [License](LICENSE) — MIT
+
+## For agents
+
+Every page is available as Markdown through content negotiation:
+
+```sh
+curl -fsSL --header 'Accept: text/markdown' https://no-hyperlinks.org/spec
+```
+
+The site supports [`llms.txt`](https://no-hyperlinks.org/llms.txt) and [`llms-full.txt`](https://no-hyperlinks.org/llms-full.txt).
+
+## Reference implementation
+
+[`ansispeck`](https://github.com/kjanat/ansispeck) implements the convention and is available on [npm](https://npm.im/ansispeck) and [JSR](https://jsr.io/@kjanat/ansispeck).
