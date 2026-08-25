@@ -1,0 +1,4 @@
+*                  -linguist-detectable
+*.ts                linguist-language=typescript
+.zed/settings.json  linguist-language=jsonc
+bun.lock            linguist-language=jsonc      linguist-generated
